@@ -5,7 +5,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $host = 'localhost';
     $db = 'survey_app';
     $user = 'kkumar';
-    $pass = '@database4me';
+    $pass = '@surveyapp4me';
 
     $conn = new mysqli($host, $user, $pass, $db);
     if ($conn->connect_error) {
@@ -22,11 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $survey_id = $conn->insert_id;
     $survey_link = "http://54.165.85.168/vote.php?id=$survey_id";
-
-    // Generate QR code
-    include "phpqrcode/qrlib.php";
-    $qr_file = "qr_codes/survey_" . $survey_id . ".png";
-    QRcode::png($survey_link, $qr_file);
 
     // Show success and links
     echo "<h2>Survey Created!</h2>";

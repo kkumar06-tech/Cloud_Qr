@@ -1,4 +1,6 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 // DB config
 $host = 'localhost';
 $db = 'survey_app';
@@ -17,7 +19,7 @@ $survey_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $answer = $_POST['answer'];
 
-    $stmt = $conn->prepare("INSERT INTO responses (survey_id, answer) VALUES (?, ?)");
+    $stmt = $conn->prepare("INSERT INTO responses (survey_id, result) VALUES (?, ?)");
     $stmt->bind_param("is", $survey_id, $answer);
     $stmt->execute();
     $stmt->close();

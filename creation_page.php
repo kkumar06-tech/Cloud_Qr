@@ -21,15 +21,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt->execute();
 
     $survey_id = $conn->insert_id;
-    $survey_link = "http://54.165.85.168/vote.php?id=$survey_id";
+    $survey_link = "http://54.165.85.168/survey_app/cloud-qr/voting_page.php?id=$survey_id";
 
     // Show success and links
     echo "<h2>Survey Created!</h2>";
     echo "<p>Question: <strong>$question</strong></p>";
+    echo "<p>Voting Link: <a href='$survey_link'>$survey_link</a></p>";
     echo "<p>Scan this QR code to vote:</p>";
     echo "<img src='$qr_file'><br><br>";
-    echo "<p>Voting Link: <a href='$survey_link'>$survey_link</a></p>";
-    echo "<p>Results Link: <a href='result.php?id=$survey_id'>View Results</a></p>";
+
+   // echo "<p>Results Link: <a href='result.php?id=$survey_id'>View Results</a>//</p>";
 
     $stmt->close();
     $conn->close();

@@ -22,15 +22,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $survey_id = $conn->insert_id;
     $survey_link = "http://54.165.85.168/survey_app/cloud-qr/voting_page.php?id=$survey_id";
+$result_link="http://54.165.85.168/survey_app/cloud-qr/result_page.php?id=$survey_id";
+    require_once 'qr_code/phpqrcode/qrlib.php'; // Make sure this path is correct
+    $qr_dir = 'gen_qrcodes/';
+    if (!file_exists($qr_dir)) {
+        mkdir($qr_dir, 0777, true);
+    }
 
+    $qr_file = $qr_dir . 'survey_' . $survey_id . '.png';
+    QRcode::png($survey_link, $qr_file);
     // Show success and links
     echo "<h2>Survey Created!</h2>";
     echo "<p>Question: <strong>$question</strong></p>";
     echo "<p>Voting Link: <a href='$survey_link'>$survey_link</a></p>";
     echo "<p>Scan this QR code to vote:</p>";
-    echo "<img src='$qr_file'><br><br>";
+      echo "<p><strong>Scan QR Code:</strong><br><img src='$qr_file' width='200'></p>";
+    echo "<p>Results Link: <a href='$result_link'>$result_link</a></p>";
 
-   // echo "<p>Results Link: <a href='result.php?id=$survey_id'>View Results</a>//</p>";
 
     $stmt->close();
     $conn->close();

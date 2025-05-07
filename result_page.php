@@ -37,31 +37,35 @@ while ($row = $count_result->fetch_assoc()) {
         $no_count = $row['total'];
     }
 }
+$total = $yes_count + $no_count;
+$yes_percent = $total > 0 ? round(($yes_count / $total) * 100) : 0;
+$no_percent = $total > 0 ? round(($no_count / $total) * 100) : 0;
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>Survey Results</title>
-    <style>
-        .bar {
-            height: 30px;
-            color: white;
-            padding-left: 10px;
-        }
-        .yes { background: green; width: <?= $yes_count * 20 ?>px; }
-        .no { background: red; width: <?= $no_count * 20 ?>px; }
-    </style>
+<link rel="stylesheet" href="result_page.css">
+
 </head>
 <body>
-    <h2>Survey Results</h2>
-    <p><strong>Question:</strong> <?= htmlspecialchars($question) ?></p>
+<h2>Survey Results</h2>
+ <div class="container"> 
+      <p class="question"><strong>Question:</strong> <?= htmlspecialchars($question) ?></p>
+      <?php if ($total > 0): ?>
+             <?php if ($yes_count > 0): ?>
+        <div class="result-label">Yes: <?= $yes_count ?> (<?= $yes_percent ?>%)</div>
+        <div class="bar yes" style="width: <?= $yes_percent ?>%;"> <?= $yes_count ?> (<?= $yes_percent ?>%)</div>
+    <?php endif; ?>
 
-    <p>Yes: <?= $yes_count ?></p>
-    <div class="bar yes"><?= $yes_count ?></div>
-
-    <p>No: <?= $no_count ?></p>
-    <div class="bar no"><?= $no_count ?></div>
+    <?php if ($no_count > 0): ?>
+        <div class="result-label">No: <?= $no_count ?> (<?= $no_percent ?>%)</div>
+        <div class="bar no" style="width: <?= $no_percent ?>%;"> <?= $no_count ?> (<?= $no_percent ?>%)</div>
+    <?php endif; ?>
+        <?php else: ?>
+            <p style="text-align:center;color:#333;  ">No responses submitted yet.</p>
+        <?php endif; ?>
+  </div>
 </body>
 </html>
-

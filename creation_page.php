@@ -1,46 +1,49 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
-$success=false;
-// When form is submitted
+
+
+  
+require_once 'qr_code/phpqrcode/qrlib.php';
+
+$success = false;
+$question = '';
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Database connection
-    $host = 'localhost';
-    $db = 'survey_app';
-    $user = 'kkumar';
-    $pass = '@surveyapp4me';
+    $question = trim($_POST['question']);
 
-
-    $conn = new mysqli($host, $user, $pass, $db);
-    if ($conn->connect_error) {
-        die("Database connection failed: " . $conn->connect_error);
+    // Connect to Redis
+    $redis = new Redis();
+    
+    try {
+        $redis->connect('127.0.0.1', 6379); // Connecting to Redis server
+    } catch (Exception $e) {
+        die("Could not connect to Redis: " . $e->getMessage());
     }
 
-    // Get the question from form
-    $question = $_POST['question'];
+    // Generate a new survey ID (auto-increment)
+    $survey_id = $redis->incr("next_survey_id"); // Increments the counter for survey IDs
 
-    // Insert into database
-    $stmt = $conn->prepare("INSERT INTO surveys (question) VALUES (?)");
-    $stmt->bind_param("s", $question);
-    $stmt->execute();
+    // Store the question and initialize vote counts
+    $redis->hSet("survey:$survey_id", "question", $question);
+    $redis->hSet("votes:$survey_id", "yes", 0);
+    $redis->hSet("votes:$survey_id", "no", 0);
 
-    $survey_id = $conn->insert_id;
-    $survey_link = "http://localhost/cloud-qr/voting_page.php?id=$survey_id";
-$result_link="http://localhost/cloud-qr/result_page.php?id=$survey_id";
-    require_once 'qr_code/phpqrcode/qrlib.php'; 
+    // Prepare URLs for the survey
+    $survey_link = "http://localhost/cloud-qr/voting_page.php?id=$survey_id"; // Voting page link
+    $result_link = "http://localhost/cloud-qr/result_page.php?id=$survey_id"; // Result page link
+
+    // Generate QR Code for the survey voting link
     $qr_dir = 'gen_qrcodes/';
     if (!file_exists($qr_dir)) {
-        mkdir($qr_dir, 0777, true);
+        mkdir($qr_dir, 0777, true); // Create directory if it doesn't exist
     }
 
     $qr_file = $qr_dir . 'survey_' . $survey_id . '.png';
     QRcode::png($survey_link, $qr_file);
-   
- $success=true;
 
-    $stmt->close();
-    $conn->close();
-   
+    // Set success flag to true after storing the survey and generating the QR code
+    $success = true;
 }
 ?>
 

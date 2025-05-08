@@ -3,43 +3,28 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// DB setup
-$host = 'localhost';
-$db = 'survey_app';
-$user = 'kkumar';
-$pass = '@surveyapp4me';
-
-$conn = new mysqli($host, $user, $pass, $db);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$redis = new Redis();
+$redis->connect('127.0.0.1', 6379); // Connect to the Redis server
 
 // Get survey ID from URL
 $survey_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
-// Get the question
-$q_result = $conn->query("SELECT question FROM surveys WHERE id = $survey_id");
-$question = "";
-if ($q_result && $q_result->num_rows > 0) {
-    $row = $q_result->fetch_assoc();
-    $question = $row['question'];
+// Get the question from Redis
+$question = $redis->hGet("survey:$survey_id", "question");
+
+if (!$question) {
+    echo "Survey not found.";
+    exit;
 }
 
-// Count answers
-$yes_count = 0;
-$no_count = 0;
+// Get the counts for "yes" and "no" responses from Redis
+$yes_count = (int) $redis->hGet("votes:$survey_id", "yes");
+$no_count = (int) $redis->hGet("votes:$survey_id", "no");
 
-$count_result = $conn->query("SELECT result, COUNT(*) as total FROM responses WHERE survey_id = $survey_id GROUP BY result");
-while ($row = $count_result->fetch_assoc()) {
-    if ($row['result'] === 'yes') {
-        $yes_count = $row['total'];
-    } elseif ($row['result'] === 'no') {
-        $no_count = $row['total'];
-    }
-}
+// Calculate the total responses and percentages
 $total = $yes_count + $no_count;
-$yes_percent = $total > 0 ? round(($yes_count / $total) * 100) : 0;
-$no_percent = $total > 0 ? round(($no_count / $total) * 100) : 0;
+$yes_percent = $total > 0 ? number_format(($yes_count / $total) * 100) : 0;
+$no_percent = $total > 0 ? number_format(($no_count / $total) * 100) : 0;
 ?>
 
 <!DOCTYPE html>

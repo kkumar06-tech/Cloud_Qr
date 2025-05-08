@@ -2,47 +2,34 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-// DB config
-$host = 'localhost';
-$db = 'survey_app';
-$user = 'kkumar';
-$pass = '@surveyapp4me';
-
-$conn = new mysqli($host, $user, $pass, $db);
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-}
+$redis = new Redis();
+$redis->connect('127.0.0.1', 6379); // Connecting to Redis server
 
 // Get survey ID from URL
 $survey_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
-// Check if the form was submitted
-$formSubmitted = false;
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $answer = $_POST['answer'];
 
-    $stmt = $conn->prepare("INSERT INTO responses (survey_id, result) VALUES (?, ?)");
-    $stmt->bind_param("is", $survey_id, $answer);
-    $stmt->execute();
-    $stmt->close();
+// Get the survey question from Redis
 
-    // After submission, set the formSubmitted flag to true
-    $formSubmitted = true;
-}
-
-// Get the survey question
-$stmt = $conn->prepare("SELECT question FROM surveys WHERE id = ?");
-$stmt->bind_param("i", $survey_id);
-$stmt->execute();
-$stmt->bind_result($question);
-$stmt->fetch();
-$stmt->close();
-$conn->close();
+$question = $redis->hGet("survey:$survey_id", "question");
 
 if (!$question) {
     echo "Survey not found.";
     exit;
 }
+
+
+// Check if the form was submitted
+$formSubmitted = false;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $answer = $_POST['answer'];
+    $redis->hIncrBy("votes:$survey_id", $answer, 1);
+    $formSubmitted = true;
+}
+
+// Get the survey question from Redis
+
 ?>
 
 <!-- HTML Part -->
@@ -62,7 +49,7 @@ if (!$question) {
             <div class="options">
                 <label>
                     <input type="radio" name="answer" value="yes" required>
-                    <span>Yes</span>
+                   <span>Yes</span>
                 </label>
                 <label>
                     <input type="radio" name="answer" value="no">

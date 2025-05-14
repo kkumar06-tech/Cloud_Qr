@@ -116,6 +116,9 @@ button[type="submit"]:hover {
     .question {
         font-size: 1.4rem;
     }
+body{
+overflow-x: hidden;
+}
 
     .options input[type="radio"] {
         transform: scale(1.2); /* Smaller radio buttons */

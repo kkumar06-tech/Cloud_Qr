@@ -5,18 +5,18 @@ body {
     background: url('page1_bg.jpg') no-repeat center center fixed;
     background-size: cover;
     margin: 0;
-    padding: 0; /* Set padding to 0 to avoid additional space */
+    padding: 0; 
     text-align: center;
-    word-wrap: break-word; /* Ensures text wraps */
-    overflow-x: hidden; /* Prevent horizontal scrollbar */
+    word-wrap: break-word; 
+    overflow-x: hidden; 
 }
 
 /* Main Container */
 #main {
     min-height: 600px;
-    width: 90vw; /* Adjusts width to 90% of the screen */
-    height: auto; /* Let the height adjust based on content */
-    margin: 60px auto; /* Center the div horizontally */
+    width: 90vw; 
+    height: auto; 
+    margin: 60px auto; 
     padding: 20px;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -42,7 +42,7 @@ h1 {
     background: #fff;
     padding: 30px;
     width: 70%;
-    height: auto; /* Let height adjust automatically */
+    height: auto; 
     font-size: 2rem;
     margin: 0 auto 20px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -144,69 +144,32 @@ h2 {
     word-break: break-word; /* Ensure long URLs break and wrap */
 }
 
-/* Responsive Media Queries */
-@media (max-width: 768px) {
-    /* Main container adjustments */
-    #main {
-        width: 90%;
-        padding: 20px;
-    }
 
-    /* Adjust form width and height for smaller screens */
-    .submittion {
-        width: 90%;
-        padding: 20px;
-    }
 
-    /* Adjust font size for heading and form */
-    h1 {
-        font-size: 2.5rem;
-    }
-
-    h2 {
-        font-size: 1.6rem;
-    }
-
-    /* Adjust input field font size and padding */
-    form input[type="text"] {
-        font-size: 14px;
-        padding: 8px;
-    }
-
-    form input[type="submit"] {
-        font-size: 1rem;
-        padding: 12px 25px;
-    }
-
-    .result-button {
-        font-size: 14px;
-    }
-
-    /* QR section adjustments for smaller screens */
-    .qr-section {
-        width: 90%;
-        padding: 15px;
-    }
-
-    .qr {
-        width: 40%;
-    }
-}
-
-@media (max-width: 480px) {
+@media (max-width: 500px) {
     /* Further adjustments for smaller devices */
     h1 {
         font-size: 2rem;
     }
 
-    .submittion {
-        width: 95%;
-        padding: 15px;
+    .main{
+    width:95%;
+    padding:2px;
     }
 
+    .submittion {
+        width: 90%;
+        padding:15px;
+       
+}
+
+body{
+overflow-x: hidden;
+}
     form input[type="text"] {
         font-size: 14px;
         padding: 8px;
+	width:90%;
     }
 
     form input[type="submit"] {

@@ -30,8 +30,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $redis->hSet("votes:$survey_id", "no", 0);
 
     // Prepare URLs for the survey
-    $survey_link = "http://localhost/cloud-qr/voting_page.php?id=$survey_id"; // Voting page link
-    $result_link = "http://localhost/cloud-qr/result_page.php?id=$survey_id"; // Result page link
+   $host = $_SERVER['HTTP_HOST']; // Automatically includes port like "localhost:8080"
+  $survey_link = "http://$host/cloud-qr/voting_page.php?id=$survey_id";
+  $result_link = "http://$host/cloud-qr/result_page.php?id=$survey_id";
 
     // Generate QR Code for the survey voting link
     $qr_dir = 'gen_qrcodes/';

@@ -37,4 +37,4 @@ RUN mkdir -p /run/php-fpm
 EXPOSE 80
 
 # Start Redis and Apache in foreground when container runs
-CMD ["sh", "-c", "mkdir -p /run/php-fpm && redis-server --daemonize yes && php-fpm & httpd -DFOREGROUND"]
+CMD ["sh", "-c", "mkdir -p /run/php-fpm && php-fpm & httpd -DFOREGROUND"]

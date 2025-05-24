@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $redis = new Redis();
     
     try {
-        $redis->connect('127.0.0.1', 6379); // Connecting to Redis server
+        $redis->connect('db', 6379); // Connecting to Redis server
     } catch (Exception $e) {
         die("Could not connect to Redis: " . $e->getMessage());
     }

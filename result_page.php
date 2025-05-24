@@ -4,7 +4,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 $redis = new Redis();
-$redis->connect('127.0.0.1', 6379); // Connect to the Redis server
+$redis->connect('db', 6379); // Connect to the Redis server
 
 // Get survey ID from URL
 $survey_id = isset($_GET['id']) ? intval($_GET['id']) : 0;

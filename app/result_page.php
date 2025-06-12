@@ -5,6 +5,7 @@ ini_set('display_errors', 1);
 
 $redis = new Redis();
 $redis->connect('db', 6379); // Connect to the Redis server
+   $redis->auth(['keshav', 'cloud4me']);
 
 // Get survey ID from URL
 $survey_id = isset($_GET['id']) ? intval($_GET['id']) : 0;

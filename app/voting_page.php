@@ -4,6 +4,7 @@ ini_set('display_errors', 1);
 
 $redis = new Redis();
 $redis->connect('db', 6379); // Connecting to Redis server
+$redis->auth(['keshav', 'cloud4me']);
 
 // Get survey ID from URL
 $survey_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
@@ -61,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </form>
     <?php else: ?>
         <!-- Display a thank you message and the image after the vote is submitted -->
-        <h3>Thank you for voting!</h3>
+        <h3>!!!Thank you!!!</h3>
     <?php endif; ?>
 </div>
 </body>

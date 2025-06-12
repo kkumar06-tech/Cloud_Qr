@@ -27,9 +27,9 @@ RUN sed -i 's|^listen = .*|listen = 127.0.0.1:9000|' /etc/php-fpm.d/www.conf
 RUN echo 'ProxyPassMatch "^/(.*\.php(/.*)?)$" "fcgi://127.0.0.1:9000/var/www/html/"' > /etc/httpd/conf.d/php-fpm.conf
 
 #Copying app files
-COPY . /var/www/html/cloud-qr/
+COPY . /var/www/html/cloud-qr/app/
 RUN chown -R apache:apache /var/www/html/cloud-qr
-RUN chmod -R 755 /var/www/html/cloud-qr/gen_qrcodes
+RUN chmod -R 755 /var/www/html/cloud-qr/app/gen_qrcodes
 
 # Create runtime directory for PHP-FPM (in case it's missing at runtime)
 RUN mkdir -p /run/php-fpm

@@ -1,14 +1,13 @@
-version: "3.9"
 
 services:
   web1:
-    build: .
+    build: ./app
     networks:
       - frontend
       - backend
 
   web2:
-    build: .
+    build: ./app
     networks:
       - frontend
       - backend
@@ -17,13 +16,13 @@ services:
     build: ./redis_cont
     ports:
       - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
     networks:
       - backend
 
   loadbalancer:
-    image: haproxy:2.7
-    volumes:
-      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    build: ./haproxy
     ports:
       - "8080:80"
     networks:
@@ -33,3 +32,6 @@ networks:
   frontend:
   backend:
     internal: true
+
+volumes:
+  redis-data:

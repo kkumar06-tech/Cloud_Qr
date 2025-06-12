@@ -17,6 +17,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     try {
         $redis->connect('db', 6379); // Connecting to Redis server
+       $redis->auth(['keshav', 'cloud4me']);
     } catch (Exception $e) {
         die("Could not connect to Redis: " . $e->getMessage());
     }
@@ -31,8 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Prepare URLs for the survey
    $host = $_SERVER['HTTP_HOST']; // Automatically includes port like "localhost:8080"
-  $survey_link = "http://$host/cloud-qr/voting_page.php?id=$survey_id";
-  $result_link = "http://$host/cloud-qr/result_page.php?id=$survey_id";
+  $survey_link = "http://$host/cloud-qr/app/voting_page.php?id=$survey_id";
+  $result_link = "http://$host/cloud-qr/app/result_page.php?id=$survey_id";
 
     // Generate QR Code for the survey voting link
     $qr_dir = 'gen_qrcodes/';

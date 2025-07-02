@@ -79,4 +79,7 @@ This line(specifying the host) must be added to /etc/hosts (in windows or other 
 The app can be accessed at:<br>
 **http://myapp.local/creation_page.php**
 
+## 🧑‍💻Author
 
+**Keshav Kumar**  
+[Email](mailto:keshav.keshav.kumar@hof-university.de)

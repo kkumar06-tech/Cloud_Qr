@@ -1,18 +1,21 @@
 # Cloud Computing Project 
 
-## QR BASED SURVEY APP
+### QR BASED SURVEY APP
 
-A PHP-based web application that generates and stores QR codes using a Redis backend. Deployed on Kubernetes using Minikube.
+A PHP-based survey application that generates survey link and QR for the survey and store the responses for the survey in database. The setup is a part of the private cloud not public cloud.
 
-## TECHNOLOGIES TO USE FOR THE APP
+### TECHNOLOGIES TO USE FOR THE APP
 
-Database :: REDIS
-Image    :: AMAZONLINUX
-Programming Language :: PHP
+Image    :: AMAZONLINUX <br>
+Database :: REDIS <br>
+Programming Language :: PHP<br> 
+Cloud Technologies :: DOCKER AND KUBERNETES (MINIKUBE)<br>
 
-## 📁 Project Structure
+### 📁 Project Structure
 
-cloud-qr/
+ <pre> 
+cloud-qr/ 
+├──docker-compose.yml
 ├── app/                  # Frontend PHP application
 │ ├── Dockerfile          # For the frontend
 │ ├── creation_page.php   # Creation page
@@ -34,5 +37,37 @@ cloud-qr/
 │ ├── ingress.yaml        # Ingress configuration
 │ ├── redis-pvc.yaml      # Persistent Volume Claim for Redis
 │ ├── redis-config.yaml   # ConfigMap for Redis configuration
+ </pre>
+
+### 🌐 Accessing the Application
+
+**Using Docker Compose:**<br>
+After making the images with docker compose(**recommended to move to the folder containing docker-compose.yml for not specifying the path of Docker-compose.yaml**) and starting the containers using:<br>
+ **1. docker-compose build**<br>
+ **2. docker-compose up**
+
+
+The app can be accessed at:<br>
+**http://localhost:8080/creation_page.php**
+
+**Using Kubernetes:**<br>
+After installing minikube: <br>
+**1. minikube start** 
+
+The Images with the required image names for the app setup can be built in minikube environment for easy access using (**recommended to move to the folder containing Dockerfile for images for not specifying the path of images while building**):<br>
+**2. eval $(minikube docker-env)**<br>
+**3. docker build -t myapp-custom .**<br>
+**4. docker build -t redis-custom .**<br>
+**5. eval $(minikube docker-env -u)**<br>
+
+After image building and applying all the yaml files in the folder k8s_setup and starting tunnel using:<br>
+**6. kubectl apply -f *file_names***      (_use it for all yaml files by changing the file_name_)
+**7. minikube tunnel**
+
+This line(specifying the host) must be added to /etc/hosts (in windows or other os )for it to work outside container:<br>
+**127.0.0.1   myapp.local** <br>
+
+The app can be accessed at:<br>
+**http://myapp.local/creation_page.php**
 
 

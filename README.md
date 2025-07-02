@@ -44,7 +44,7 @@ cloud-qr/
 🧾 **App Dockerfile(frontend):**<br>
 1. Redis-PHP module  cannot be installed in the AMAZONLINUX image directly as it is minimalistic image. In this project the redis is built from the source to get the Redis-PHP module necessary for the app.
 2. PHP-FPM is used instead of mod_php due to error while working with mod_php in AMAZONLINUX.
-3. Document route is set to to /var/www/html/cloud-qr/app short easy access of the app in browser(short url). 
+3. Document route is set to to /var/www/html/cloud-qr/app for easy access of the app in browser(short url). 
 
 
 

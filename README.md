@@ -9,7 +9,7 @@ A PHP-based survey application that generates survey link and QR for the survey 
 Image    :: AMAZONLINUX <br>
 Database :: REDIS <br>
 Programming Language :: PHP<br> 
-Cloud Technologies :: DOCKER AND KUBERNETES (MINIKUBE)<br>
+Cloud Technologies :: DOCKER AND KUBERNETES (MINIKUBE) <br>
 
 ### 📁 Project Structure
 
@@ -39,6 +39,15 @@ cloud-qr/
 │ ├── redis-config.yaml   # ConfigMap for Redis configuration
  </pre>
 
+
+### 🔍 Some points about the Dockerfile building:
+🧾 **App Dockerfile(frontend):**<br>
+1. Redis-PHP module  cannot be installed in the AMAZONLINUX image directly as it is minimalistic image. In this project the redis is built from the source to get the Redis-PHP module necessary for the app.
+2. PHP-FPM is used instead of mod_php due to error while working with mod_php in AMAZONLINUX.
+3. Document route is set to to /var/www/html/cloud-qr/app short easy access of the app in browser(short url). 
+
+
+
 ### 🌐 Accessing the Application
 
 **Using Docker Compose:**<br>
@@ -60,8 +69,8 @@ The Images with the required image names for the app setup can be built in minik
 **4. docker build -t redis-custom .**<br>
 **5. eval $(minikube docker-env -u)**<br>
 
-After image building and applying all the yaml files in the folder k8s_setup and starting tunnel using:<br>
-**6. kubectl apply -f *file_names***      (_use it for all yaml files by changing the file_name_)
+After image building and apply all the yaml files in the folder k8s_setup and start tunnel using:<br>
+**6. kubectl apply -f *file_names***      (_use it for all yaml files by changing the file_name_)<br>
 **7. minikube tunnel**
 
 This line(specifying the host) must be added to /etc/hosts (in windows or other os )for it to work outside container:<br>

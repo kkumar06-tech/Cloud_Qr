@@ -20,11 +20,16 @@ RUN pecl install redis && \
 #setting servername
 RUN echo "ServerName localhost" >> /etc/httpd/conf/httpd.conf
 
+#document route 
+RUN sed -i 's|DocumentRoot "/var/www/html"|DocumentRoot "/var/www/html/cloud-qr/app"|' /etc/httpd/conf/httpd.conf
+
+
 # Configure PHP-FPM to listen on TCP 127.0.0.1:9000 (instead of socket)
 RUN sed -i 's|^listen = .*|listen = 127.0.0.1:9000|' /etc/php-fpm.d/www.conf
 
 # Configure Apache to use PHP-FPM over TCP
-RUN echo 'ProxyPassMatch "^/(.*\.php(/.*)?)$" "fcgi://127.0.0.1:9000/var/www/html/"' > /etc/httpd/conf.d/php-fpm.conf
+
+RUN echo 'ProxyPassMatch "^/(.*\.php(/.*)?)$" "fcgi://127.0.0.1:9000/var/www/html/cloud-qr/app/"' > /etc/httpd/conf.d/php-fpm.conf
 
 #Copying app files
 COPY . /var/www/html/cloud-qr/app/

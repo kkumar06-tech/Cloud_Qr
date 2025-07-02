@@ -2,18 +2,21 @@
 services:
   web1:
     build: ./app
+    image: myapp-custom:latest
     networks:
       - frontend
       - backend
 
   web2:
     build: ./app
+    image: myapp-custom:latest
     networks:
       - frontend
       - backend
 
   db:
     build: ./redis_cont
+    image: redis-custom:latest
     ports:
       - "127.0.0.1:6379:6379"
     volumes:
@@ -23,6 +26,7 @@ services:
 
   loadbalancer:
     build: ./haproxy
+    image: haproxy-custom:latest
     ports:
       - "8080:80"
     networks:

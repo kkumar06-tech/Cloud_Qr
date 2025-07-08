@@ -70,7 +70,7 @@ The custom images that are already build using docker-compose can be loaded to t
 5. minikube image load redis-custom.tar<br>**
 
 
-#
+****
 *****
 **(_OPTIONAL_)**<br>
 There is also a second method to build the images directly in minkube environment.
@@ -80,9 +80,12 @@ The Images with the required image names for the app setup can be built in minik
  docker build -t redis-custom .<br>
  eval $(minikube docker-env -u)<br>**
 ****
-#
+****
+
 After building images apply all the yaml files  present in the folder k8s_setup and start tunnel using:<br>
-**6. kubectl apply -f *file_names***      (_use it for all yaml files by changing the file_name_)<br>
+**6. kubectl apply -f *file_names***    &nbsp;&nbsp;&nbsp;  (_use it for all yaml files by changing the file_name_)<br>
+**8. rm *.tar&nbsp;&nbsp;&nbsp;**(Good practice to remove these files for clean file structure after successful setup of pods and services)
+
 **7. minikube tunnel**
 
 This line(specifying the host) must be added to /etc/hosts (in windows or other os )for it to work outside container:<br>

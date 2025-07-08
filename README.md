@@ -84,9 +84,9 @@ The Images with the required image names for the app setup can be built in minik
 
 After building images apply all the yaml files  present in the folder k8s_setup and start tunnel using:<br>
 **6. kubectl apply -f *file_names***    &nbsp;&nbsp;&nbsp;  (_use it for all yaml files by changing the file_name_)<br>
-**8. rm *.tar&nbsp;&nbsp;&nbsp;**(Good practice to remove these files for clean file structure after successful setup of pods and services)
+**7. rm *.tar&nbsp;&nbsp;&nbsp;**(Good practice to remove these files for clean file structure after successful setup of pods and services)
 
-**7. minikube tunnel**
+**8. minikube tunnel**
 
 This line(specifying the host) must be added to /etc/hosts (in windows or other os )for it to work outside container:<br>
 **127.0.0.1 &nbsp;&nbsp;  myapp.local** <br>
